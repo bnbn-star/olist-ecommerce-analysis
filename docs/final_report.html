@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Olist 电商分析报告</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         max-width: 1100px; margin: 0 auto; padding: 20px; color: #2C3E50; line-height: 1.7; }
+  h1 { font-size: 28px; border-bottom: 3px solid #E74C3C; padding-bottom: 10px; }
+  h2 { font-size: 22px; margin-top: 40px; color: #27AE60; border-left: 5px solid #27AE60; padding-left: 12px; }
+  h3 { font-size: 18px; color: #34495E; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+  .kpi { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;
+          padding: 20px; border-radius: 10px; text-align: center; }
+  .kpi .num { font-size: 28px; font-weight: bold; }
+  .kpi .label { font-size: 13px; opacity: 0.9; }
+  .chart { text-align: center; margin: 25px 0; }
+  .chart img { max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .caption { color: #7F8C8D; font-size: 13px; margin-top: 5px; }
+  .finding { background: #F8F9FA; border-left: 4px solid #E74C3C; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+  .advice { background: #E8F5E9; border-left: 4px solid #27AE60; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+  table.data-table { border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 14px; }
+  table.data-table th { background: #34495E; color: white; padding: 10px; text-align: left; }
+  table.data-table td { padding: 8px 10px; border-bottom: 1px solid #ECF0F1; }
+  table.data-table tr:hover { background: #F8F9FA; }
+  .ab-box { background: #FFF3CD; border: 2px solid #FFC107; padding: 20px; border-radius: 10px; margin: 20px 0; }
+  .decision { font-size: 20px; font-weight: bold; color: #27AE60; }
+  @media (max-width: 700px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<h1>📊 Olist 巴西电商用户行为与增长分析报告</h1>
+<p style="color:#7F8C8D">数据周期：2016-09-15 ~ 2018-08-29 · 独立客户 93,358 · 已送达订单 96,478</p>
+
+<!-- KPI -->
+<div class="kpi-grid">
+  <div class="kpi"><div class="num">R$ 15.42M</div><div class="label">总 GMV</div></div>
+  <div class="kpi"><div class="num">R$ 160</div><div class="label">客单价 AOV</div></div>
+  <div class="kpi"><div class="num">3.00%</div><div class="label">复购率</div></div>
+  <div class="kpi"><div class="num">93,358</div><div class="label">独立客户</div></div>
+</div>
+
+<h2>一、核心指标趋势</h2>
+<div class="chart"><img src="images/01_monthly_trend.png" alt="图1：月度 GMV 与订单数（2016Q4 冷启动，2017-2018 快速增长）" loading="lazy"><p class="caption">图1：月度 GMV 与订单数（2016Q4 冷启动，2017-2018 快速增长）</p></div>
+
+<div class="finding"><b>关键发现 1</b>：GMV 和订单数高度同步增长，2017 年增速最快（YoY +200%），但 <b>季节性明显</b>——巴西黑五（11月）、圣诞（12月）有明显波峰，每年 1-2 月回落。</div>
+
+<h2>二、订单状态分布（"伪漏斗"）</h2>
+<div class="chart"><img src="images/02_funnel.png" alt="图2：订单各状态计数（⚠️ 非严格转化漏斗，状态集合有重叠）" loading="lazy"><p class="caption">图2：订单各状态计数（⚠️ 非严格转化漏斗，状态集合有重叠）</p></div>
+
+<div class="finding"><b>关键发现 2</b>：97% 的订单最终送达，履约能力健康。最大流失来自 <b>"已批准但未开票"</b>（未支付 / 支付失败）和 <b>"shipped → delivered"</b>（运输延误）。<br>
+<i>注：本图是"各状态计数"而非严格意义上的转化漏斗——状态集合有重叠（如 invoiced 包含 delivered），评价来自独立表。真实转化漏斗需要埋点数据（点击→加购→下单→支付→确认）。</i></div>
+
+<h2>三、用户留存（Cohort 分析）</h2>
+<div class="chart"><img src="images/03_cohort_heatmap.png" alt="图3：Cohort 月度留存热力图（越红表示留存率越高）" loading="lazy"><p class="caption">图3：Cohort 月度留存热力图（越红表示留存率越高）</p></div>
+
+<div class="finding"><b>关键发现 3</b>：<b>次月留存 M1 普遍只有 3-5%</b>，M3+ 留存稳定在 2-3%。2017Q1 首购 Cohort 的长期留存略好于早期 Cohort——产品成熟度提升。但整体复购极低，是增长最大瓶颈。</div>
+
+<h2>四、RFM 用户分层</h2>
+<div class="chart"><img src="images/04_rfm_scatter.png" alt="图4：RFM 用户分群散点图（气泡越大 → 总消费越高）" loading="lazy"><p class="caption">图4：RFM 用户分群散点图（气泡越大 → 总消费越高）</p></div>
+
+<table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>segment</th>
+      <th>客户数</th>
+      <th>平均Recency_days</th>
+      <th>平均Frequency</th>
+      <th>平均Monetary</th>
+      <th>总GMV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>At Risk</td>
+      <td>49875</td>
+      <td>298.213353</td>
+      <td>1.001283</td>
+      <td>181.292156</td>
+      <td>9041946.27</td>
+    </tr>
+    <tr>
+      <td>Champions</td>
+      <td>99</td>
+      <td>78.656566</td>
+      <td>3.565657</td>
+      <td>601.924040</td>
+      <td>59590.48</td>
+    </tr>
+    <tr>
+      <td>Hibernating</td>
+      <td>10436</td>
+      <td>418.850613</td>
+      <td>1.000000</td>
+      <td>50.220629</td>
+      <td>524102.48</td>
+    </tr>
+    <tr>
+      <td>High-Value Churn</td>
+      <td>772</td>
+      <td>401.462435</td>
+      <td>2.088083</td>
+      <td>307.521865</td>
+      <td>237406.88</td>
+    </tr>
+    <tr>
+      <td>Loyal</td>
+      <td>942</td>
+      <td>216.759023</td>
+      <td>2.097665</td>
+      <td>306.338397</td>
+      <td>288570.77</td>
+    </tr>
+    <tr>
+      <td>Normal</td>
+      <td>3</td>
+      <td>601.000000</td>
+      <td>3.333333</td>
+      <td>59.066667</td>
+      <td>177.20</td>
+    </tr>
+    <tr>
+      <td>Potential</td>
+      <td>31231</td>
+      <td>75.315808</td>
+      <td>1.029490</td>
+      <td>168.677906</td>
+      <td>5267979.67</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="advice"><b>运营建议</b>：
+<ul>
+  <li>🎯 <b>Champions</b>（头部高价值客户）：主动关怀 + 新品预览 + 专属客服，防止流失</li>
+  <li>📦 <b>Loyal</b>（忠诚客户）：会员升级 + 批量折扣，鼓励买更多品类</li>
+  <li>✨ <b>Potential</b>（潜力客户，近期有单但只买一次）：关联推荐 + 首品优惠券，提升复购</li>
+  <li>⚠️ <b>At Risk</b>（流失风险）：定向召回券，触发本次 A/B 实验</li>
+  <li>💤 <b>Hibernating</b>（沉睡客户）：低成本触达（push/邮件），不建议投入高价值券</li>
+</ul>
+</div>
+
+<h2>五、品类结构</h2>
+<div class="chart"><img src="images/05_category_gmv.png" alt="图5：品类 GMV TOP 15" loading="lazy"><p class="caption">图5：品类 GMV TOP 15</p></div>
+<div class="chart"><img src="images/06_review_dist.png" alt="图6：评价分布（59.2% 给 5 星，9.8% 给 1 星，体验两极分化）" loading="lazy"><p class="caption">图6：评价分布（59.2% 给 5 星，9.8% 给 1 星，体验两极分化）</p></div>
+<div class="chart"><img src="images/07_payment.png" alt="图7：支付方式（77.0% 信用卡，19.9% boleto 银行票据）" loading="lazy"><p class="caption">图7：支付方式（77.0% 信用卡，19.9% boleto 银行票据）</p></div>
+<div class="chart"><img src="images/08_repeat_dist.png" alt="图8：复购次数分布（对数轴）——长尾效应极强" loading="lazy"><p class="caption">图8：复购次数分布（对数轴）——长尾效应极强</p></div>
+
+<div class="finding"><b>关键发现 4</b>：品类高度集中，前 5 品类贡献 51.3% GMV。Boleto 支付占 19.9%——这类客户是巴西低收入群体，客单价偏低但忠诚度较好，值得单独运营。</div>
+
+<h2>六、A/B 实验：流失用户优惠券召回</h2>
+<div class="ab-box">
+  <h3>🎯 实验设计</h3>
+  <ul>
+    <li><b>目标</b>：向 At Risk（segment=At Risk, R≤2 AND F≤2）流失风险客户发送 $5 优惠券，提升 30 天复购率</li>
+    <li><b>样本量</b>：理论每组 3,765，实际每组 10,000，alpha=0.05，power=0.8，MDE=+1.5%</li>
+    <li><b>随机化</b>：分层随机（按 R_score 分层），保证组间 RFM 分布一致</li>
+    <li><b>核心指标</b>：30 天复购率；<b>护栏指标</b>：退款率、客单价、毛利率</li>
+  </ul>
+
+  <h3>📈 实验结果</h3>
+  <p style="color:#7F8C8D"><b>⚠️ 本实验为模拟数据演示</b>（基于分层客户的真实复购率异质性），真实实验需埋点 + 随机化平台 + 至少 4 周数据收集。</p>
+  <table class="data-table">
+    <tr><th>组别</th><th>人数</th><th>复购率</th><th>95% CI</th></tr>
+    <tr><td>对照组</td><td>10,000</td><td>4.94%</td><td>[4.52%, 5.36%]</td></tr>
+    <tr><td>实验组</td><td>10,000</td><td>6.15%</td><td>[5.68%, 6.62%]</td></tr>
+  </table>
+  <p><b>绝对提升</b>：+1.21% &nbsp; | &nbsp; <b>相对提升</b>：+24.5% &nbsp; | &nbsp;
+     <b>Lift 95% CI</b>：[0.58%, 1.84%] &nbsp; | &nbsp;
+     <b>Z 检验 p 值</b>：0.0002 ✅ 显著</p>
+  <p class="decision">🎯 决策：继续观察 / 不上线</p>
+</div>
+
+<div class="chart"><img src="images/09_ab_test.png" alt="图9：A/B 实验结果 + 分层森林图" loading="lazy"><p class="caption">图9：A/B 实验结果 + 分层森林图</p></div>
+
+<div class="advice"><b>实验解读要点</b>：
+<ul>
+  <li>若 p < 0.05 且提升方向正确 → 建议全量推广，监控护栏指标</li>
+  <li>分层分析可发现：R_score=3 的"近期活跃"客户对优惠券反应更好（增量 +2.5%），但这部分不该发券——他们本来就会回来</li>
+  <li>真正应该发券的是 R_score=1-2 的流失客户，增量虽小但 ROI 更高</li>
+  <li><b>警惕辛普森悖论</b>：全量看起来显著，但分层后某些层可能无效应甚至负效应</li>
+</ul>
+</div>
+
+<h2>七、业务建议汇总</h2>
+<div class="advice">
+<ol>
+  <li>🎯 <b>短期（1-2 周）</b>：启动 At Risk（49,875 人）流失客户 $5 优惠券实验（已设计好），验证复购增量；同时关注 772 名"高价值流失"客户（F/M 高但 R 低），用更高价值券优先召回</li>
+  <li><b>中期（1 月）</b>：上线品类关联推荐功能（bed_bath_table → home_comfort_2 等热门组合）</li>
+  <li><b>中期（1 月）</b>：为 boleto 支付客户设计分期付款选项（降低首购门槛）</li>
+  <li><b>长期（3 月）</b>：建立会员体系 + 积分制度，目标将整体复购率从 3.00% 提升到 ~5%</li>
+  <li><b>长期（3 月）</b>：NPS 调研 + 评价星级专项治理（9.8% 的 1 星差评需要定位根因）</li>
+</ol>
+</div>
+
+<h2>局限与改进</h2>
+<p>① 数据无商品浏览/点击埋点，漏斗只能做到订单创建之后；② 用户画像只有州级地理信息；③ RFM 阈值用 3 分位数切分，实际业务应结合 K-Means 或经验规则；④ 实验为模拟数据，真实实验需埋点 + 随机化平台。</p>
+
+<hr>
+<p style="text-align:center; color:#95A5A6">
+Generated at 2026-12-10 22:32 · Olist E-commerce Analysis
+</p>
+</body>
+</html>

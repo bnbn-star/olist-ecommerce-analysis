@@ -1,0 +1,18 @@
+# === 数据文件（不进 GitHub，需自行下载） ===
+data/raw/*.csv
+data/processed/*.db
+data/processed/*.sqlite
+
+# === Python 缓存 ===
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# === Jupyter ===
+.ipynb_checkpoints/
+.conda/
+
+# === 系统文件 ===
+.DS_Store
+Thumbs.db
